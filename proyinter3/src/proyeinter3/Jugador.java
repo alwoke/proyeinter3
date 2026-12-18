@@ -126,5 +126,12 @@ public class Jugador {
 		System.out.println("¡Has conseguido una poción!");
 	}
 	
+	String printStats() {
+		return 	this.getNombre() + "\n" +
+				"VIT: " + this.getVida() + "\n" +
+				"ATQ: " + this.getAtq() + "\n" +
+				"DEF: " + this.getDef() + "\n" +
+				"Pociones: " + this.getPociones();
+	}
 	
 }

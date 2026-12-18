@@ -51,6 +51,11 @@ public class Enemigo {
 		this.nombre = nombre;
 	}
 	
-	
+	String printStats() {
+		return 	this.getNombre() + "\n" +
+				"VIT: " + this.getVida() + "\n" +
+				"ATQ: " + this.getAtq() + "\n" +
+				"DEF: " + this.getDef() + "\n";
+	}
 	
 }

@@ -21,24 +21,20 @@ import javax.swing.JTextField;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Random;
+import javax.swing.JScrollPane;
 
 public class Proyinter3widw {
+																	//MÉTODOS DECLARADOS
 	
-	
-	String printStatsJug(Jugador jugador) {
-		return 	jug.getNombre() + "\n" +
-				"VIT: " + jug.getVida() + "\n" +
-				"ATQ: " + jug.getAtq() + "\n" +
-				"DEF: " + jug.getDef() + "\n";
+	String printAccion(Jugador jug, Enemigo ene, int accion) {
+		
+		return switch(accion) {
+		
+		case 1: 
+			this
+		}
 	}
 	
-	String printStatsEne(Enemigo enemigo) {
-		return 	ene.getNombre() + "\n" +
-				"VIT: " + ene.getVida() + "\n" +
-				"ATQ: " + ene.getAtq() + "\n" +
-				"DEF: " + ene.getDef() + "\n";
-	}
-
 	private JFrame frmProyectointermodular;
 
 	/**
@@ -59,6 +55,8 @@ public class Proyinter3widw {
 		Random azar = new Random();
 		Jugador jug = new Jugador();
 		Enemigo ene = new Enemigo();
+		
+		String nom;																//ATRIBUTOS DECLARADOS
 	/**
 	 * Create the application.
 	 */
@@ -80,52 +78,58 @@ public class Proyinter3widw {
 		frmProyectointermodular.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frmProyectointermodular.getContentPane().setLayout(null);
 		
-		Component frame = null;
-		//default title and icon
-		String nombre = (String)JOptionPane.showInputDialog(frame,
-		    "-Ah, ¿tú eres el famoso individuo que quiere limpiar la mazmorra? \n"
-				+ "¿Cómo te llamas?",
-		    "Proyecto intermodular 3",
-		    JOptionPane.PLAIN_MESSAGE);
-		
-		JTextArea TXTAREAinfo = new JTextArea();
-		TXTAREAinfo.setEditable(false);
-		TXTAREAinfo.setForeground(Color.BLACK);
-		TXTAREAinfo.setBackground(UIManager.getColor("MenuBar.borderColor"));
-		TXTAREAinfo.setBounds(417, 572, 482, 185);
-		frmProyectointermodular.getContentPane().add(TXTAREAinfo);
-		
 		JTextArea TXTAREAjugador = new JTextArea();
+		TXTAREAjugador.setBounds(268, 421, 293, 118);
 		TXTAREAjugador.setFont(new Font("Noto Sans", Font.PLAIN, 16));
 		TXTAREAjugador.setEditable(false);
-		TXTAREAjugador.setText(
-				jug.getNombre() + "\n" +
-				"VIT: " + jug.getVida() + "\n" +
-				"ATQ: " + jug.getAtq() + "\n" +
-				"DEF: " + jug.getDef() + "\n");
-		TXTAREAjugador.setBounds(269, 442, 293, 94);
 		frmProyectointermodular.getContentPane().add(TXTAREAjugador);
 		
 		JTextArea TXTAREAenemigo = new JTextArea();
+		TXTAREAenemigo.setBounds(309, 82, 293, 94);
 		TXTAREAenemigo.setFont(new Font("Noto Sans", Font.PLAIN, 16));
 		TXTAREAenemigo.setEditable(false);
-		TXTAREAenemigo.setText(				
-				ene.getNombre() + "\n" +
-				"VIT: " + ene.getVida() + "\n" +
-				"ATQ: " + ene.getAtq() + "\n" +
-				"DEF: " + ene.getDef() + "\n");
-		TXTAREAenemigo.setBounds(309, 82, 293, 94);
 		frmProyectointermodular.getContentPane().add(TXTAREAenemigo);
 		
+		JScrollPane SCRLPANEinfo = new JScrollPane();
+		SCRLPANEinfo.setBounds(417, 572, 475, 189);
+		frmProyectointermodular.getContentPane().add(SCRLPANEinfo);
+		
+		JTextArea TXTAREAinfo = new JTextArea();
+		SCRLPANEinfo.setViewportView(TXTAREAinfo);
+		
+		do {
+			Component frame = null;
+			//default title and icon
+				nom = (String)JOptionPane.showInputDialog(frame,
+			    "-Ah, ¿tú eres el famoso individuo que quiere limpiar la mazmorra? \n"
+					+ "¿Cómo te llamas?",
+			    "Proyecto intermodular 3",		    
+			    JOptionPane.PLAIN_MESSAGE);
+			
+				if (!nom.matches("[A-Z][a-z]{0,6}")) {
+					
+					JOptionPane.showMessageDialog(frame,
+						    "Introduce un nombre válido. (1a letra en mayúsula y máximo 7 letras.)",
+						    "Error de escritura",
+						    JOptionPane.ERROR_MESSAGE);				
+				} else {
+					Jugador jug = new Jugador(nom, 500, 500, azar.nextInt(50) + 51, azar.nextInt(50) + 1, 3, 0, 1, 30 );
+					Enemigo ene = new Enemigo("Goblin", 500, azar.nextInt(50) + 51, azar.nextInt(50) + 1 );
+					TXTAREAjugador.setText(jug.printStats());
+					TXTAREAenemigo.setText(ene.printStats());
+					TXTAREAinfo.setText(TXTAREAinfo.getText() + "HOLA");
+				}
+			} while (!nom.matches("[A-Z][a-z]{0,6}"));
+		
 		JButton BTNatacar = new JButton("ATACAR");
+		BTNatacar.setBounds(27, 609, 126, 48);
 		BTNatacar.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				TXTAREAjugador.setText(printStatsJug(jug));
+				
 				
 			}
 		});
-		BTNatacar.setBounds(27, 609, 126, 48);
 		frmProyectointermodular.getContentPane().add(BTNatacar);
 		
 		JButton BTNdefenderse = new JButton("DEFENDERSE");
@@ -141,19 +145,23 @@ public class Proyinter3widw {
 		frmProyectointermodular.getContentPane().add(BTNaccion4);
 		
 		JLabel LBLhud1 = new JLabel("New label");
+		LBLhud1.setBounds(309, 572, 90, 185);
 		LBLhud1.setBackground(Color.CYAN);
 		LBLhud1.setForeground(Color.CYAN);
-		LBLhud1.setBounds(309, 572, 90, 185);
 		frmProyectointermodular.getContentPane().add(LBLhud1);
 		
 		JLabel LBLjugador = new JLabel("JUGADOR");
-		LBLjugador.setForeground(Color.ORANGE);
 		LBLjugador.setBounds(131, 442, 60, 17);
+		LBLjugador.setForeground(Color.ORANGE);
 		frmProyectointermodular.getContentPane().add(LBLjugador);
 		
 		JLabel LBLenemigo = new JLabel("ENEMIGO");
-		LBLenemigo.setForeground(Color.ORANGE);
 		LBLenemigo.setBounds(730, 108, 60, 17);
+		LBLenemigo.setForeground(Color.ORANGE);
 		frmProyectointermodular.getContentPane().add(LBLenemigo);
+			
+
 	}
+	
+
 }
